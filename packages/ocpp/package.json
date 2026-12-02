@@ -21,7 +21,6 @@
   "author": "S44",
   "license": "Apache-2.0",
   "dependencies": {
-    "@aws-sdk/client-s3": "catalog:",
     "@citrineos/base": "workspace:*",
     "@citrineos/dal": "workspace:*",
     "@citrineos/types": "workspace:*",
@@ -31,7 +30,6 @@
     "@fastify/swagger": "catalog:",
     "@fastify/swagger-ui": "catalog:",
     "@fastify/type-provider-json-schema-to-ts": "catalog:",
-    "@google-cloud/storage": "catalog:",
     "@peculiar/webcrypto": "catalog:",
     "@types/uuid": "catalog:",
     "acme-client": "catalog:",
@@ -63,6 +61,10 @@
     "tslog": "catalog:",
     "uuid": "catalog:",
     "ws": "catalog:"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-s3": "catalog:",
+    "@google-cloud/storage": "catalog:"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

@@ -5,7 +5,7 @@
 import { apiAuthPluginFp, initSwagger } from '@/apis/index.js';
 import { DEV_ENDPOINT_PREFIX } from '@/apis/dev-api.js';
 import type { PolicyStore } from '@/apis/authorization/policy/policy-store.js';
-import { GcpCloudStorage, LocalStorage, S3Storage } from '@/config/index.js';
+import { LocalStorage } from '@/config/index.js';
 import type {
   BrokerAwareMessageSender,
   RabbitMQChannelManager,
@@ -91,6 +91,8 @@ export interface CitrineOSServerOverrides {
  * - `createLogger()` / `createFastifyInstance()` / `createAjv()` / `createCache()` /
  *   `createFileStorage()` — swap an individual collaborator. (Instances can also be
  *   passed to the constructor via {@link CitrineOSServerOverrides} without subclassing.)
+ *   `createFileStorage()` is async: the S3 and GCP providers are loaded on demand so
+ *   their SDKs stay optional dependencies.
  * - `corsOptions` / `authExcludedRoutes` — tweak the HTTP surface.
  * - `registerAdditionalServices()` — add or replace container registrations
  *   (extra repositories, services, modules, APIs) on top of the core container.
@@ -242,6 +244,7 @@ export class CitrineOSServer {
   async initialize(): Promise<void> {
     this.assertAuthModeAllowed();
     this.initPrimitives();
+    await this.initFileStorage();
     await this.initContainer();
     await this.initPolicyStore();
     await this.registerHttpPlugins();
@@ -323,7 +326,10 @@ export class CitrineOSServer {
     this._ocppValidator = this.createOCPPValidator();
 
     this._cache = this.overrides.cache ?? this.createCache();
-    this._fileStorage = this.overrides.fileStorage ?? this.createFileStorage();
+  }
+
+  protected async initFileStorage(): Promise<void> {
+    this._fileStorage = this.overrides.fileStorage ?? (await this.createFileStorage());
   }
 
   protected createLogger(): Logger<ILogObj> {
@@ -381,14 +387,18 @@ export class CitrineOSServer {
     return new MemoryCache();
   }
 
-  protected createFileStorage(): IFileStorage {
+  protected async createFileStorage(): Promise<IFileStorage> {
     switch (this._config.fileAccess.type) {
       case 'local':
         return new LocalStorage(this._config.fileAccess.local!.defaultFilePath);
-      case 's3':
+      case 's3': {
+        const { S3Storage } = await import('@/config/files/s3-storage.js');
         return new S3Storage(this._config.fileAccess.s3!);
-      case 'gcp':
+      }
+      case 'gcp': {
+        const { GcpCloudStorage } = await import('@/config/files/gcp-cloud-storage.js');
         return new GcpCloudStorage(this._config.fileAccess.gcp!);
+      }
       default:
         throw new Error(`Unsupported file access type: ${this._config.fileAccess.type}`);
     }

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Storage } from '@google-cloud/storage';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { GcpCloudStorage } from '@/config/index.js';
+import { GcpCloudStorage } from '@/config/files/gcp-cloud-storage.js';
 
 vi.mock('@google-cloud/storage', () => {
   const mockFile = {

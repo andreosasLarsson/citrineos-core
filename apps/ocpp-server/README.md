@@ -419,6 +419,17 @@ ACME account key, role definitions. Keys inside it resolve against the configure
 | --------------------------- | ------------------------------------- |
 | `CITRINEOS_FILEACCESS_TYPE` | `local` — one of `local`, `s3`, `gcp` |
 
+The `s3` and `gcp` providers are loaded on demand, and their SDKs — `@aws-sdk/client-s3` and
+`@google-cloud/storage` — are optional dependencies of `@citrineos/ocpp`. They install by default, so nothing is
+needed to use either type; selecting a type whose SDK is missing fails at startup with a message naming the
+package.
+
+A deployment that stays on `local` can leave them out of the runtime image by adding `--no-optional` to the
+`pnpm deploy` command in `deploy.Dockerfile`. Building the workspace from source still needs them, because both
+provider modules import their SDK statically and `pnpm build` typechecks them. The flag is not specific to these
+two packages either — it drops every optional dependency in the tree, around 130 of the 516 packages in that
+deployment, `sqlite3`'s `node-gyp` fallback and `ssh2`'s `cpu-features` among them.
+
 When `local`:
 
 - `CITRINEOS_FILEACCESS_LOCAL_DEFAULTFILEPATH` — root directory, relative to the process working directory

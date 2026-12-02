@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Readable } from 'stream';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { S3Storage } from '@/config/index.js';
+import { S3Storage } from '@/config/files/s3-storage.js';
 
 const mockSend = vi.fn();
 

@@ -230,9 +230,6 @@ importers:
       '@fastify/swagger-ui':
         specifier: 'catalog:'
         version: 5.2.6
-      '@google-cloud/storage':
-        specifier: 'catalog:'
-        version: 7.22.0(encoding@0.1.14)
       '@peculiar/webcrypto':
         specifier: 'catalog:'
         version: 1.7.2
@@ -980,9 +977,6 @@ importers:
 
   packages/base:
     dependencies:
-      '@aws-sdk/client-s3':
-        specifier: 'catalog:'
-        version: 3.1169.0
       '@citrineos/types':
         specifier: workspace:*
         version: link:../types
@@ -1350,9 +1344,6 @@ importers:
 
   packages/ocpp:
     dependencies:
-      '@aws-sdk/client-s3':
-        specifier: 'catalog:'
-        version: 3.1169.0
       '@citrineos/base':
         specifier: workspace:*
         version: link:../base
@@ -1377,9 +1368,6 @@ importers:
       '@fastify/type-provider-json-schema-to-ts':
         specifier: 'catalog:'
         version: 4.0.1
-      '@google-cloud/storage':
-        specifier: 'catalog:'
-        version: 7.22.0(encoding@0.1.14)
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.9.1
@@ -1522,6 +1510,13 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 3.2.7(@types/debug@4.1.13)(@types/node@25.9.9)(jiti@2.7.0)(jsdom@30.1.2(@noble/hashes@1.8.0))(lightningcss@1.33.0)(msw@2.15.0(@types/node@25.9.9)(typescript@6.0.3))(sass@1.93.2)(tsx@4.23.15)(yaml@2.9.1)
+    optionalDependencies:
+      '@aws-sdk/client-s3':
+        specifier: 'catalog:'
+        version: 3.1169.0
+      '@google-cloud/storage':
+        specifier: 'catalog:'
+        version: 7.22.0(encoding@0.1.14)
 
   packages/types:
     dependencies:

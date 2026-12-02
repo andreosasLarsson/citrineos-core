@@ -63,7 +63,6 @@
   "dependencies": {
     "@fastify/swagger": "catalog:",
     "@fastify/swagger-ui": "catalog:",
-    "@google-cloud/storage": "catalog:",
     "@peculiar/webcrypto": "catalog:",
     "acme-client": "catalog:",
     "ajv": "catalog:",

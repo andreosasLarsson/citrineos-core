@@ -39,7 +39,8 @@ entrypoint, and [`DEPENDENCY_INJECTION.md`](./DEPENDENCY_INJECTION.md) for the c
 | `createLogger()`                        | method  | Swap the tslog `Logger` for a wrapped/instrumented one. `loggerSettings()` is split out so you can reuse the settings. |
 | `createFastifyInstance()`               | method  | Build the Fastify instance yourself (extra plugins, HTTP/2, custom type provider).                                     |
 | `createAjv()` / `createOCPPValidator()` | method  | Register custom schemas, e.g. for `DataTransfer` payloads.                                                             |
-| `createCache()` / `createFileStorage()` | method  | Use a cache or file-storage implementation the core config doesn't cover.                                              |
+| `createCache()`                         | method  | Use a cache implementation the core config doesn't cover.                                                              |
+| `createFileStorage()`                   | method  | Use a file-storage implementation the core config doesn't cover; the S3 and GCP providers load on demand.              |
 | `corsOptions`                           | getter  | Lock CORS down to real origins.                                                                                        |
 | `authExcludedRoutes`                    | getter  | Add unauthenticated routes (metrics, custom probes).                                                                   |
 | `registerAdditionalServices(container)` | method  | Register extra repositories/services/modules/APIs, or **replace** a core registration by re-registering its token.     |

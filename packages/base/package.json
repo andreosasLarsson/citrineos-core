@@ -46,7 +46,6 @@
     "fastify": ">=5.0.0"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "catalog:",
     "@citrineos/types": "workspace:*",
     "@opentelemetry/api": "catalog:",
     "@types/big.js": "6.2.2",

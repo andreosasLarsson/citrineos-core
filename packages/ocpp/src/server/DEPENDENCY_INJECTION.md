@@ -33,7 +33,9 @@ constructor   validate + store config only — no wiring, so a subclass's own fi
               are initialized before any of the steps below run
 
 initialize()  initPrimitives   build what the container depends on (logger, server,
-                               ajv, ocppValidator, cache, fileStorage)
+                               ajv, ocppValidator, cache)
+              initFileStorage  a separate step because the s3 and gcp
+                               providers are imported on demand
               initContainer    buildContainer(config, {…}), then the
                                registerAdditionalServices() hook
               then resolve & wire from the container, in order:
